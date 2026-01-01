@@ -1,0 +1,36 @@
+#!/bin/sh
+
+echo 43 > /sys/class/gpio/export
+echo out > /sys/class/gpio/gpio43/direction
+echo 44 > /sys/class/gpio/export
+echo out > /sys/class/gpio/gpio44/direction
+echo 48 > /sys/class/gpio/export
+echo out > /sys/class/gpio/gpio48/direction
+echo 49 > /sys/class/gpio/export
+echo out > /sys/class/gpio/gpio49/direction
+
+
+# Start all init scripts in /etc/init.d
+# executing them in numerical order.
+#
+for i in /etc/init.d/S??* ;do
+
+     # Ignore dangling symlinks (if any).
+     [ ! -f "$i" ] && continue
+
+     case "$i" in
+	*.sh)
+	    # Source shell script for speed.
+	    (
+		trap - INT QUIT TSTP
+		set start
+		. $i
+	    )
+	    ;;
+	*)
+	    # No sh extension, so fork subprocess.
+	    $i start
+	    ;;
+    esac
+done
+

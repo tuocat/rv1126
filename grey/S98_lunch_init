@@ -1,0 +1,4 @@
+source /etc/profile.d/RkEnv.sh
+sleep 2
+cd /oem/usr/bin
+./rtsp_test &
